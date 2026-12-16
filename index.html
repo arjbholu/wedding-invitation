@@ -692,8 +692,9 @@
  var isHardikInvite = invite === "h3k9m4x7";
  var isAncaInvite = invite === "a2n8c5q1";
  var isSrishtiPiyushInvite = invite === "s7p3v9d2";
- if (isAkashAlishaInvite || isBrijeshAnamikaInvite || isMilindInvite || isDarshanInvite || isPriyanshuDeepitInvite || isChiragInvite || isNagpalInvite || isHardikInvite || isAncaInvite || isSrishtiPiyushInvite || guest) {
- var displayGuest = isAkashAlishaInvite ? "Akash and Alisha" : isBrijeshAnamikaInvite ? "Brijesh and Anamika" : isMilindInvite ? "Milind" : isDarshanInvite ? "Darshan" : isPriyanshuDeepitInvite ? "Priyanshu and Deepit" : isChiragInvite ? "Chirag" : isNagpalInvite ? "Nagpal" : isHardikInvite ? "Hardik" : isAncaInvite ? "Anca" : isSrishtiPiyushInvite ? "Srishti and Piyush" : guest.toLowerCase() === "patanclosefriends" ? "Jainish, Neel, Nishi and Het" : guest.toLowerCase() === "kaluauriane" ? "Kalu and Auriane" : guest;
+ var isIsmGujaratiInvite = invite === "i9g4m7k2";
+ if (isAkashAlishaInvite || isBrijeshAnamikaInvite || isMilindInvite || isDarshanInvite || isPriyanshuDeepitInvite || isChiragInvite || isNagpalInvite || isHardikInvite || isAncaInvite || isSrishtiPiyushInvite || isIsmGujaratiInvite || guest) {
+ var displayGuest = isAkashAlishaInvite ? "Akash and Alisha" : isBrijeshAnamikaInvite ? "Brijesh and Anamika" : isMilindInvite ? "Milind" : isDarshanInvite ? "Darshan" : isPriyanshuDeepitInvite ? "Priyanshu and Deepit" : isChiragInvite ? "Chirag" : isNagpalInvite ? "Nagpal" : isHardikInvite ? "Hardik" : isAncaInvite ? "Anca" : isSrishtiPiyushInvite ? "Srishti and Piyush" : isIsmGujaratiInvite ? "Dishant, Kanishk, Mani, Mohit, Monit, Urvish and Yuvak" : guest.toLowerCase() === "patanclosefriends" ? "Jainish, Neel, Nishi and Het" : guest.toLowerCase() === "kaluauriane" ? "Kalu and Auriane" : guest;
  document.getElementById("guestName").textContent = displayGuest;
  document.getElementById("coverGuestName").textContent = displayGuest;
  document.title = "Baboi " + displayGuest + "! Arjav & Siddhi's Wedding Mission";
@@ -1012,6 +1013,31 @@
  coverNoteTextSrishtiPiyush.parentElement.classList.add("long");
  }
 
+ /* ----- ISM Gujarati group invite-code cover note: invite-code only, wedding not revealed ----- */
+ if (isIsmGujaratiInvite) {
+ var coverNoteTextIsmGujarati = document.getElementById("coverNoteText");
+ var ismGujaratiText = "Hey Dishant, Kanishk, Mani, Mohit, Monit, Urvish and Yuvak, you have been chosen by Arjav for a very important mission. Yes, chosen, not asked, chosen, so there is no escape now. Arjav says he has known you all since 2013, and honestly, he talks about you a lot. He says you are his college friends from ISM, his Gujarati friends from ISM, ISM Gujarati 2013-2017/18, and you went to college a lot together in the trains. He says the train journeys were long, but since you were all together, it was a lot of fun, and in college too, you had great fun hanging out together. He still remembers those train rides, the jokes, the stories, and the long talks that made the journey feel short. He says those college days with you were some of the best times of his life, and he trusts you with important things, which is brave, considering you have known him since 2013 and still decided to stay friends. Open the next page to find out what the mission is. No excuses, no disappearing, your orders are clear.";
+ var ismGujaratiNames = ["Dishant", "Kanishk", "Mani", "Mohit", "Monit", "Urvish", "Yuvak"];
+ coverNoteTextIsmGujarati.textContent = "";
+ var ismGujaratiRemaining = ismGujaratiText;
+ while (ismGujaratiRemaining.length) {
+ var igIdx = -1;
+ var igName = null;
+ ismGujaratiNames.forEach(function (n) {
+ var idx = ismGujaratiRemaining.indexOf(n);
+ if (idx !== -1 && (igIdx === -1 || idx < igIdx)) { igIdx = idx; igName = n; }
+ });
+ if (igIdx === -1) { coverNoteTextIsmGujarati.appendChild(document.createTextNode(ismGujaratiRemaining)); break; }
+ if (igIdx > 0) coverNoteTextIsmGujarati.appendChild(document.createTextNode(ismGujaratiRemaining.slice(0, igIdx)));
+ var igSpan = document.createElement("span");
+ igSpan.className = "cover-guest";
+ igSpan.textContent = igName;
+ coverNoteTextIsmGujarati.appendChild(igSpan);
+ ismGujaratiRemaining = ismGujaratiRemaining.slice(igIdx + igName.length);
+ }
+ coverNoteTextIsmGujarati.parentElement.classList.add("long");
+ }
+
  /* ----- cover: tap to open ----- */
  var cover = document.getElementById("cover");
  var openBtn = document.getElementById("openBtn");
@@ -1110,6 +1136,8 @@
  rsvpMsg.value = "Baboi Arjav! It's Anca. I'm in for the wedding mission, 27 to 29 January 2027. Reporting for duty!";
  } else if (isSrishtiPiyushInvite) {
  rsvpMsg.value = "Baboi Arjav! It's Srishti and Piyush. I'm in for the wedding mission, 27 to 29 January 2027. Reporting for duty!";
+ } else if (isIsmGujaratiInvite) {
+ rsvpMsg.value = "Baboi Arjav! It's Dishant, Kanishk, Mani, Mohit, Monit, Urvish and Yuvak. I'm in for the wedding mission, 27 to 29 January 2027. Reporting for duty!";
  } else if (guest) {
  rsvpMsg.value = "Baboi Arjav! It's " + (guest.toLowerCase() === "kaluauriane" ? "Kalu and Auriane" : guest) + ". I'm in for the wedding mission, 27 to 29 January 2027. Reporting for duty!";
  }
@@ -1152,10 +1180,11 @@
  var isHardikInviteGu = inviteRaw === "h3k9m4x7";
  var isAncaInviteGu = inviteRaw === "a2n8c5q1";
  var isSrishtiPiyushInviteGu = inviteRaw === "s7p3v9d2";
+ var isIsmGujaratiInviteGu = inviteRaw === "i9g4m7k2";
  var personalised = ["praveen","monit","drupad","dulle","himasiddharth","patanclosefriends","ravi","sravani","oj","deepanshu","kaluauriane","manthan"];
- var isPersonalised = isAkashAlishaInviteGu || isBrijeshAnamikaInviteGu || isMilindInviteGu || isDarshanInviteGu || isPriyanshuDeepitInviteGu || isChiragInviteGu || isNagpalInviteGu || isHardikInviteGu || isAncaInviteGu || isSrishtiPiyushInviteGu || personalised.indexOf(guestKey) !== -1;
- var displayGuest = isAkashAlishaInviteGu ? "Akash and Alisha" : isBrijeshAnamikaInviteGu ? "Brijesh and Anamika" : isMilindInviteGu ? "Milind" : isDarshanInviteGu ? "Darshan" : isPriyanshuDeepitInviteGu ? "Priyanshu and Deepit" : isChiragInviteGu ? "Chirag" : isNagpalInviteGu ? "Nagpal" : isHardikInviteGu ? "Hardik" : isAncaInviteGu ? "Anca" : isSrishtiPiyushInviteGu ? "Srishti and Piyush" : guestKey === "patanclosefriends" ? "Jainish, Neel, Nishi and Het" : guestKey === "kaluauriane" ? "Kalu and Auriane" : guestRaw;
- var hasGuestDisplay = isAkashAlishaInviteGu || isBrijeshAnamikaInviteGu || isMilindInviteGu || isDarshanInviteGu || isPriyanshuDeepitInviteGu || isChiragInviteGu || isNagpalInviteGu || isHardikInviteGu || isAncaInviteGu || isSrishtiPiyushInviteGu || !!guestRaw;
+ var isPersonalised = isAkashAlishaInviteGu || isBrijeshAnamikaInviteGu || isMilindInviteGu || isDarshanInviteGu || isPriyanshuDeepitInviteGu || isChiragInviteGu || isNagpalInviteGu || isHardikInviteGu || isAncaInviteGu || isSrishtiPiyushInviteGu || isIsmGujaratiInviteGu || personalised.indexOf(guestKey) !== -1;
+ var displayGuest = isAkashAlishaInviteGu ? "Akash and Alisha" : isBrijeshAnamikaInviteGu ? "Brijesh and Anamika" : isMilindInviteGu ? "Milind" : isDarshanInviteGu ? "Darshan" : isPriyanshuDeepitInviteGu ? "Priyanshu and Deepit" : isChiragInviteGu ? "Chirag" : isNagpalInviteGu ? "Nagpal" : isHardikInviteGu ? "Hardik" : isAncaInviteGu ? "Anca" : isSrishtiPiyushInviteGu ? "Srishti and Piyush" : isIsmGujaratiInviteGu ? "Dishant, Kanishk, Mani, Mohit, Monit, Urvish and Yuvak" : guestKey === "patanclosefriends" ? "Jainish, Neel, Nishi and Het" : guestKey === "kaluauriane" ? "Kalu and Auriane" : guestRaw;
+ var hasGuestDisplay = isAkashAlishaInviteGu || isBrijeshAnamikaInviteGu || isMilindInviteGu || isDarshanInviteGu || isPriyanshuDeepitInviteGu || isChiragInviteGu || isNagpalInviteGu || isHardikInviteGu || isAncaInviteGu || isSrishtiPiyushInviteGu || isIsmGujaratiInviteGu || !!guestRaw;
 
  function setText(el, txt) { if (el) el.textContent = txt; }
  function firstText(el, txt) { if (el && el.childNodes.length && el.childNodes[0].nodeType === 3) el.childNodes[0].textContent = txt; }
