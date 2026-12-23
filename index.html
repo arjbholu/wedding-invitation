@@ -695,8 +695,9 @@
  var isIsmGujaratiInvite = invite === "i9g4m7k2";
  var isJindwaniInvite = invite === "j8d3w6r5";
  var isVinithInvite = invite === "v4t7k2m9";
- if (isAkashAlishaInvite || isBrijeshAnamikaInvite || isMilindInvite || isDarshanInvite || isPriyanshuDeepitInvite || isChiragInvite || isNagpalInvite || isHardikInvite || isAncaInvite || isSrishtiPiyushInvite || isIsmGujaratiInvite || isJindwaniInvite || isVinithInvite || guest) {
- var displayGuest = isAkashAlishaInvite ? "Akash and Alisha" : isBrijeshAnamikaInvite ? "Brijesh and Anamika" : isMilindInvite ? "Milind" : isDarshanInvite ? "Darshan" : isPriyanshuDeepitInvite ? "Priyanshu and Deepit" : isChiragInvite ? "Chirag" : isNagpalInvite ? "Nagpal" : isHardikInvite ? "Hardik" : isAncaInvite ? "Anca" : isSrishtiPiyushInvite ? "Srishti and Piyush" : isIsmGujaratiInvite ? "Dishant, Kanishk, Mani, Mohit, Monit, Urvish and Yuvak" : isJindwaniInvite ? "Jindwani" : isVinithInvite ? "Vinith" : guest.toLowerCase() === "patanclosefriends" ? "Jainish, Neel, Nishi and Het" : guest.toLowerCase() === "kaluauriane" ? "Kalu and Auriane" : guest;
+ var isKamakshiIshnoorShreyaInvite = invite === "k5i8s3n7";
+ if (isAkashAlishaInvite || isBrijeshAnamikaInvite || isMilindInvite || isDarshanInvite || isPriyanshuDeepitInvite || isChiragInvite || isNagpalInvite || isHardikInvite || isAncaInvite || isSrishtiPiyushInvite || isIsmGujaratiInvite || isJindwaniInvite || isVinithInvite || isKamakshiIshnoorShreyaInvite || guest) {
+ var displayGuest = isAkashAlishaInvite ? "Akash and Alisha" : isBrijeshAnamikaInvite ? "Brijesh and Anamika" : isMilindInvite ? "Milind" : isDarshanInvite ? "Darshan" : isPriyanshuDeepitInvite ? "Priyanshu and Deepit" : isChiragInvite ? "Chirag" : isNagpalInvite ? "Nagpal" : isHardikInvite ? "Hardik" : isAncaInvite ? "Anca" : isSrishtiPiyushInvite ? "Srishti and Piyush" : isIsmGujaratiInvite ? "Dishant, Kanishk, Mani, Mohit, Monit, Urvish and Yuvak" : isJindwaniInvite ? "Jindwani" : isVinithInvite ? "Vinith" : isKamakshiIshnoorShreyaInvite ? "Kamakshi, Ishnoor and Shreya" : guest.toLowerCase() === "patanclosefriends" ? "Jainish, Neel, Nishi and Het" : guest.toLowerCase() === "kaluauriane" ? "Kalu and Auriane" : guest;
  document.getElementById("guestName").textContent = displayGuest;
  document.getElementById("coverGuestName").textContent = displayGuest;
  document.title = "Baboi " + displayGuest + "! Arjav & Siddhi's Wedding Mission";
@@ -1054,6 +1055,31 @@
  coverNoteTextVinith.parentElement.classList.add("long");
  }
 
+ /* ----- Kamakshi, Ishnoor and Shreya invite-code cover note: invite-code only, wedding not revealed ----- */
+ if (isKamakshiIshnoorShreyaInvite) {
+ var coverNoteTextKamakshiIshnoorShreya = document.getElementById("coverNoteText");
+ var kamakshiIshnoorShreyaText = "Hey Kamakshi, Ishnoor and Shreya, you have been chosen by Arjav for a very important mission. Yes, chosen, not asked, chosen, so there is no escape now. Arjav says he met you all during his Enterprise Engineering days in Rathbone, and honestly, he talks about you a lot. He says it was a good time in Rathbone, and the 5th floor, where you all sat, was one of the best floors he has ever had in any office. He says you had so much great time in EE, where life was a lot more fun than what you have now. He still remembers the house parties together, the gossips you shared, and all the other fun you did together, which, according to him, made work feel less like work. He says those EE days were some of the best times of his life, and he trusts you with important things, which is brave, considering you have known him since Rathbone and still decided to stay friends. Open the next page to find out what the mission is. No excuses, no disappearing, your orders are clear.";
+ var kamakshiIshnoorShreyaNames = ["Kamakshi", "Ishnoor", "Shreya"];
+ coverNoteTextKamakshiIshnoorShreya.textContent = "";
+ var kamakshiIshnoorShreyaRemaining = kamakshiIshnoorShreyaText;
+ while (kamakshiIshnoorShreyaRemaining.length) {
+ var kisIdx = -1;
+ var kisName = null;
+ kamakshiIshnoorShreyaNames.forEach(function (n) {
+ var idx = kamakshiIshnoorShreyaRemaining.indexOf(n);
+ if (idx !== -1 && (kisIdx === -1 || idx < kisIdx)) { kisIdx = idx; kisName = n; }
+ });
+ if (kisIdx === -1) { coverNoteTextKamakshiIshnoorShreya.appendChild(document.createTextNode(kamakshiIshnoorShreyaRemaining)); break; }
+ if (kisIdx > 0) coverNoteTextKamakshiIshnoorShreya.appendChild(document.createTextNode(kamakshiIshnoorShreyaRemaining.slice(0, kisIdx)));
+ var kisSpan = document.createElement("span");
+ kisSpan.className = "cover-guest";
+ kisSpan.textContent = kisName;
+ coverNoteTextKamakshiIshnoorShreya.appendChild(kisSpan);
+ kamakshiIshnoorShreyaRemaining = kamakshiIshnoorShreyaRemaining.slice(kisIdx + kisName.length);
+ }
+ coverNoteTextKamakshiIshnoorShreya.parentElement.classList.add("long");
+ }
+
  /* ----- cover: tap to open ----- */
  var cover = document.getElementById("cover");
  var openBtn = document.getElementById("openBtn");
@@ -1158,6 +1184,8 @@
  rsvpMsg.value = "Baboi Arjav! It's Jindwani. I'm in for the wedding mission, 27 to 29 January 2027. Reporting for duty!";
  } else if (isVinithInvite) {
  rsvpMsg.value = "Baboi Arjav! It's Vinith. I'm in for the wedding mission, 27 to 29 January 2027. Reporting for duty!";
+ } else if (isKamakshiIshnoorShreyaInvite) {
+ rsvpMsg.value = "Baboi Arjav! It's Kamakshi, Ishnoor and Shreya. I'm in for the wedding mission, 27 to 29 January 2027. Reporting for duty!";
  } else if (guest) {
  rsvpMsg.value = "Baboi Arjav! It's " + (guest.toLowerCase() === "kaluauriane" ? "Kalu and Auriane" : guest) + ". I'm in for the wedding mission, 27 to 29 January 2027. Reporting for duty!";
  }
